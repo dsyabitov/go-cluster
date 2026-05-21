@@ -12,7 +12,7 @@ func TestNodeMeta(t *testing.T) {
 			"name": "node1",
 		},
 	}
-	assert.NotEqual(t, "name: node1", d.NodeMeta(11))
+	assert.NotEqual(t, "name: node1", d.NodeMeta(16))
 }
 
 func TestNodeMetaPanic(t *testing.T) {

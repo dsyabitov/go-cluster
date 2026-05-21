@@ -22,7 +22,7 @@ func (d *delegate) NodeMeta(limit int) []byte {
 	slog.Info("NodeMeta", "me", d.tags.String())
 	res := d.tags.String()
 	if len(res) > limit {
-		panic(fmt.Sprintf("node tags len greater than limit: %d", limit))
+		panic(fmt.Sprintf("node tags len %d greater than limit: %d", len(res), limit))
 	}
 	return []byte(res)
 }

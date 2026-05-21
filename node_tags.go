@@ -1,24 +1,24 @@
 package cluster
 
 import (
-	"maps"
-	"slices"
-	"strings"
+	"encoding/json"
 )
 
 type NodeTags map[string]string
 
 func (n NodeTags) String() string {
-	keys := slices.Collect(maps.Keys(n))
-	slices.Sort(keys)
-	builder := strings.Builder{}
-	for i, k := range keys {
-		builder.WriteString(k)
-		builder.WriteString(": ")
-		builder.WriteString(n[k])
-		if i != len(keys)-1 {
-			builder.WriteString("\n")
-		}
+	res, err := json.Marshal(n)
+	if err != nil {
+		panic(err)
 	}
-	return builder.String()
+	return string(res)
+}
+
+func (n NodeTags) FromString(str string) (NodeTags, error) {
+	res := NodeTags{}
+	err := json.Unmarshal([]byte(str), &res)
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
 }
